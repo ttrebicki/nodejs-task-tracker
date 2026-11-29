@@ -1,0 +1,4 @@
+node_modules/
+
+# Local task data created by the CLI
+tasks.json
