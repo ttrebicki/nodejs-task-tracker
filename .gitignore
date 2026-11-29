@@ -2,3 +2,9 @@ node_modules/
 
 # Local task data created by the CLI
 tasks.json
+
+# Local learning notes (not part of the solution)
+LEARNING.md
+
+# IDE settings
+.idea/
