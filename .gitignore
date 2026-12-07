@@ -8,3 +8,5 @@ LEARNING.md
 
 # IDE settings
 .idea/
+
+package-lock.json

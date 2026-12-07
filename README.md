@@ -81,13 +81,17 @@ To use the `task-cli` command globally (optional):
 npm link
 ```
 
-> For this to work, `task-cli.js` needs a shebang (`#!/usr/bin/env node`) as its first line.
+To remove the global command later:
+
+```bash
+npm rm -g task-tracker
+```
 
 ## Usage
 
 ```bash
-node task-cli.js add "Buy groceries"
-node task-cli.js list
+node src/task-cli.js add "Buy groceries"
+node src/task-cli.js list
 ```
 
 or:
@@ -102,4 +106,17 @@ or (after `npm link`):
 task-cli add "Buy groceries"
 ```
 
-Implement the logic in `task-cli.js`.
+Tasks are saved to `tasks.json` in the directory you run the command from, so each directory has its own task list.
+
+On invalid input (missing or extra arguments, an unknown command or status, an invalid or unknown ID, a corrupted `tasks.json`) the CLI prints an error to stderr and exits with code 1.
+
+## Project structure
+
+```
+src/
+├── task-cli.js   # entry point: reads the command and dispatches it
+├── commands.js   # one function per command
+├── storage.js    # reads and writes tasks.json
+├── helpers.js    # shared validation and error helpers
+└── errors.js     # UserError for errors shown to the user without a stack trace
+```
